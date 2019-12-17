@@ -6,7 +6,7 @@ thinkbot's like a chatbot, except it thinks instead of chatting.
 
 for now, you'd just download the zip and type "node main".
 
-## files & folder
+## files & folders
 
 there's a `data/` folder and a `readers/` folder.
 
