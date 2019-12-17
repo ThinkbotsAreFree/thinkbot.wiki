@@ -11,3 +11,27 @@ for now, you'd just download the zip and type "node main".
 there's a `data/` folder and a `readers/` folder.
 
 the `data/` folder contains eno documents, while `readers/` contains javascript modules that are called to load eno docs in memory, when program starts.
+
+## readers
+
+here is a minimal reader example:
+
+```javascript
+exports.addField = ["keywords"];
+    
+exports.read = function(enodoc, index, prefix, newId) {
+
+    index.addDoc({
+        id: newId(),
+        keywords: enodoc.section("meta").field("keywords").requiredStringValue(),
+        enodoc: enodoc
+    });
+};
+```
+
+fields specified in `addField` will be added as searchable by elasticlunr. the `read` function will be called against each enodoc found in the `data/` folder, with the following arguments:
+
+- `enodoc` is the current enodoc
+- `index` is the elasticlunr index
+- `prefix` is an id-prefix for creating filename-related ids
+- `newId` is a function that returns an unused id
