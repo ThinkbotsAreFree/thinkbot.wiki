@@ -35,3 +35,39 @@ fields specified in `addField` will be added as searchable by elasticlunr. the `
 - `index` is the elasticlunr index
 - `prefix` is an id-prefix for creating filename-related ids
 - `newId` is a function that returns an unused id
+
+here is another example, which loads relations:
+
+```javascript
+exports.addField = ["relation"];
+    
+exports.read = function(enodoc, index, prefix, newId) {
+
+    // the data section contains relations
+    var data = enodoc.section("data");
+
+    var table = {};
+
+    data.elements().forEach(relation => {
+
+        // assign in-db ids based on prefix
+        table[relation.stringKey()] = { id: prefix+relation.stringKey() };
+    });
+
+    for (var sk in table) {
+
+        table[sk].relation = data.field(sk).optionalStringValue().split(' ');
+
+        // rewriting local ids
+        for (var r=0; r<table[sk].relation.length; r++) {
+
+            if (table[table[sk].relation[r]])
+                table[sk].relation[r] = table[table[sk].relation[r]].id;
+        }
+
+        table[sk].relation = table[sk].relation.join(' ');
+
+        index.addDoc(table[sk]);
+    }
+};
+```
