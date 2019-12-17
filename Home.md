@@ -36,7 +36,7 @@ fields specified in `addField` will be added as searchable by elasticlunr. the `
 - `prefix` is an id-prefix for creating filename-related ids
 - `newId` is a function that returns an unused id
 
-here is another example, which loads relations:
+here is another example, which loads relations. this one uses prefix to create ids:
 
 ```javascript
 exports.addField = ["relation"];
